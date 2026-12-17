@@ -1,0 +1,4 @@
+[
+  {"promotora":"TopRank","id":"101","evento":"Noche de Boxeo en Coca","precio":15.50,"asientos":200,"fechaCombate":"2026-12-20"},
+  {"promotora":"UFC","id":"102","evento":"MMA Fight Night Orellana","precio":25.00,"asientos":300,"fechaCombate":"2026-12-27"}
+]
