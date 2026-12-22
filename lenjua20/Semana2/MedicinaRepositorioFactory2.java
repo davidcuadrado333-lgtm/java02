@@ -1,24 +1,41 @@
 package vic.aplicacion;
 
-import vic.infraestructura.MedicinaRepositorioTXT;
-import vic.infraestructura.MedicinaRepositorioJSON;
-import vic.infraestructura.MedicinaRepositorio;
+import vic.infraestructura.CombateRepositorioTXT;
+import vic.infraestructura.CombateRepositorioJSON;
+import vic.infraestructura.CombateRepositorioDB;
+import vic.infraestructura.CombateRepositorio;
+import vic.infraestructura.Configuracion;
 
-public class MedicinaRepositorioFactory{
+public class CombateRepositorioFactory {
 
-    public static MedicinaRepositorio get(String tipo, String archivo){
-
-       switch (tipo) {
+    public static CombateRepositorio get(String tipo, String archivo) {
+        switch (tipo) {
             case "TXT" -> {
-                return new MedicinaRepositorioTXT(archivo);                  
+                return new CombateRepositorioTXT(archivo);
             }
             case "JSON" -> {
-                return new MedicinaRepositorioJSON(archivo);
-           }
+                return new CombateRepositorioJSON(archivo);
+            }
             default -> {
                 throw new RuntimeException("El tipo de archivo no esta contemplado");
             }
         }
-}
+    }
 
+    public static CombateRepositorio get(Configuracion config) {
+        switch (config.getTipoEntrada()) {
+            case "TXT" -> {
+                return new CombateRepositorioTXT(config.getArchivo());
+            }
+            case "JSON" -> {
+                return new CombateRepositorioJSON(config.getArchivo());
+            }
+            case "DB" -> {
+                return new CombateRepositorioDB(config);
+            }
+            default -> {
+                throw new RuntimeException("El tipo de archivo no esta contemplado");
+            }
+        }
+    }
 }
