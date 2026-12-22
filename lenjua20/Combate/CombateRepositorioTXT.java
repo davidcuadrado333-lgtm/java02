@@ -6,13 +6,14 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CombateRepositorioTXT{
+public class CombateRepositorioTXT implements CombateRepositorio{
     private String nombreArchivo;
 
     public CombateRepositorioTXT(String nombreArchivo){
         this.nombreArchivo = nombreArchivo;
     }
 
+    @Override
     public List<Combate> obtener(){
         try{
             List<String> contenido = Files.readAllLines(Path.of(nombreArchivo));

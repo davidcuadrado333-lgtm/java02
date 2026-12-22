@@ -10,13 +10,15 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CombateRepositorioJSON{
+public class CombateRepositorioJSON implements CombateRepositorio{
+    
     private String nombreArchivo;
 
     public CombateRepositorioJSON(String nombreArchivo){
         this.nombreArchivo = nombreArchivo;
     }
 
+    @Override
     public List<Combate> obtener(){
         try{
             String contenido = Files.readString(Path.of(nombreArchivo));

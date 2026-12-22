@@ -1,0 +1,9 @@
+{
+  "tipoEntrada" : "DB",
+  "tipoSalida" : "Ventana",
+  "nombreArchivo" : "datos/datosCombates.txt",
+  "plantillaHTML" : "formatos/plantillaHTML.txt",
+  "DBUrl" : "jdbc:mysql://localhost:3308/combatedb",
+  "DBUser" : "admin",
+  "DBPassword" : "admin"
+}
