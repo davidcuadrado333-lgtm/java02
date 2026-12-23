@@ -43,4 +43,11 @@ public class CombateRepositorioTXT implements CombateRepositorio{
             throw new RuntimeException(mensaje, e);
         }
     }
+
+    
+    @Override
+    public boolean grabar(Combate combate){
+     //TODO: Implementar la lógica para guardar un combate en el archivo JSON
+     return true;
+    }
 }

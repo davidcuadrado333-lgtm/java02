@@ -19,7 +19,7 @@ public class CombateRepositorioJSON implements CombateRepositorio{
     }
 
     @Override
-    public List<Combate> obtener(){
+    public List<Combate> getAll(){
         try{
             String contenido = Files.readString(Path.of(nombreArchivo));
             JsonArray datos = JsonParser.parseString(contenido).getAsJsonArray();
@@ -48,5 +48,11 @@ public class CombateRepositorioJSON implements CombateRepositorio{
             String mensaje = "Error al leer archivo JSON: " + e.getMessage();
             throw new RuntimeException(mensaje, e);
         }
+    }
+
+    @Override
+    public boolean grabar(Combate combate){
+     //TODO: Implementar la lógica para guardar un combate en el archivo JSON
+     return true;
     }
 }

@@ -11,8 +11,8 @@ public class App {
     public static void main(String[] args) {
         Configuracion config = new Configuracion();
         CombateRepositorio repo = CombateRepositorioFactory.get(config);
-        List<Combate> lista = repo.obtener();
-        CombateVentana ventana = new CombateVentana("Tabla de Combates", 600, 600);
+        List<Combate> lista = repo.getAll();
+        CombateVentana ventana = new CombateVentana(repo, "Tabla de Combates", 600, 600);
         ventana.show(lista);
     }
 }

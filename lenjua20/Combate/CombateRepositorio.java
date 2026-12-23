@@ -4,5 +4,6 @@ import java.util.List;
 import vic.dominio.Combate;
 
 public interface CombateRepositorio {
-    List<Combate> obtener();
+    public List<Combate> getAll();
+    public boolean grabar(Combate combate);
 }
